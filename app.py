@@ -46,14 +46,23 @@ st.markdown("""
     }
     .brand-sub {
         font-size: 1rem;
-        color: #9aa0a6;
+        color: #bdc1c6;
         margin-bottom: 1.6rem;
+    }
+
+    /* High-Contrast Widget Labels */
+    .stTextArea label p,
+    .stFileUploader label p {
+        color: #f1f3f4 !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        margin-bottom: 0.35rem !important;
     }
 
     /* Text Area */
     .stTextArea textarea {
         background-color: #1e1f20 !important;
-        color: #e3e3e3 !important;
+        color: #f1f3f4 !important;
         border: 1px solid #3c4043 !important;
         border-radius: 14px !important;
         font-size: 0.98rem !important;
@@ -62,6 +71,36 @@ st.markdown("""
     .stTextArea textarea:focus {
         border-color: #8ab4f8 !important;
         box-shadow: 0 0 0 1px #8ab4f8 !important;
+    }
+
+    /* Dark-Matched File Uploader Dropzones */
+    [data-testid="stFileUploaderDropzone"] {
+        background-color: #1e1f20 !important;
+        border: 1.5px dashed #5f6368 !important;
+        border-radius: 14px !important;
+        padding: 1rem !important;
+        color: #e3e3e3 !important;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    [data-testid="stFileUploaderDropzone"]:hover {
+        border-color: #8ab4f8 !important;
+        background-color: #252729 !important;
+    }
+    [data-testid="stFileUploaderDropzoneInstructions"] div,
+    [data-testid="stFileUploaderDropzoneInstructions"] span,
+    [data-testid="stFileUploaderDropzoneInstructions"] small {
+        color: #bdc1c6 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button {
+        background-color: #282a2c !important;
+        color: #a8c7fa !important;
+        border: 1px solid #3c4043 !important;
+        border-radius: 999px !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button:hover {
+        background-color: #333537 !important;
+        border-color: #8ab4f8 !important;
     }
 
     /* Buttons */
@@ -73,6 +112,7 @@ st.markdown("""
         padding: 0.65rem 1.5rem !important;
         font-weight: 600 !important;
         font-size: 1rem !important;
+        margin-top: 0.4rem !important;
     }
     div.stButton > button[kind="primary"]:hover {
         background-color: #d3e3fd !important;
@@ -201,7 +241,7 @@ st.markdown(
 if "user_input" not in st.session_state:
     st.session_state.user_input = ""
 
-st.caption("Try an example:")
+st.markdown('<div style="color:#bdc1c6; font-size:0.88rem; margin-bottom:0.4rem;">Try an example:</div>', unsafe_allow_html=True)
 p_cols = st.columns(4)
 for idx, (label, text) in enumerate(SAMPLES.items()):
     with p_cols[idx]:
@@ -219,9 +259,9 @@ user_text = st.text_area(
 
 col_u1, col_u2 = st.columns(2)
 with col_u1:
-    uploaded_image = st.file_uploader("Upload Screenshot (optional)", type=["png", "jpg", "jpeg", "webp"])
+    uploaded_image = st.file_uploader("📸 Upload Screenshot (optional)", type=["png", "jpg", "jpeg", "webp"])
 with col_u2:
-    uploaded_audio = st.file_uploader("Upload Call Recording (optional)", type=["mp3", "wav", "m4a", "ogg"])
+    uploaded_audio = st.file_uploader("🎙️ Upload Call Recording (optional)", type=["mp3", "wav", "m4a", "ogg"])
 
 image_obj = None
 if uploaded_image is not None:
