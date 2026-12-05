@@ -54,7 +54,7 @@ class ScamAnalysis(BaseModel):
         description="A short, ready-to-forward WhatsApp message the user can send to a family member to double-check."
     )
 
-# --- API Client Loader (Reads securely from Streamlit Cloud Secrets) ---
+# --- API Client Loader ---
 def get_client():
     api_key = st.secrets.get("GEMINI_API_KEY") if "GEMINI_API_KEY" in st.secrets else os.getenv("GEMINI_API_KEY")
     if not api_key:
@@ -72,7 +72,7 @@ SAMPLES = {
     ),
     "⚠️ Fake Bank KYC Suspension SMS": (
         "Dear Customer, Your SBI YONO account will be BLOCKED today due to incomplete PAN KYC. "
-        "Update immediately at http://sbi-kyc-update-alert.in/verify to avoid account freeze."
+        "Update immediately at [http://sbi-kyc-update-alert.in/verify](http://sbi-kyc-update-alert.in/verify) to avoid account freeze."
     ),
     "🎓 Student Internship / Task Scam": (
         "Hi! We saw your resume. Earn ₹3,500–₹8,000 daily from home by liking YouTube videos and "
@@ -144,8 +144,7 @@ if st.button("🔍 Analyze with quadAI", type="primary", use_container_width=Tru
             contents.append(prompt_text)
 
             response = client.models.generate_content(
-               model="gemini-3.5-flash-lite",
-```[span_3](start_span)[span_3](end_span)
+                model="gemini-3.5-flash-lite",
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=system_instruction,
