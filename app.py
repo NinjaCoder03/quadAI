@@ -144,7 +144,8 @@ if st.button("🔍 Analyze with quadAI", type="primary", use_container_width=Tru
             contents.append(prompt_text)
 
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+               model="gemini-3.5-flash-lite",
+```[span_3](start_span)[span_3](end_span)
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=system_instruction,
