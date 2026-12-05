@@ -5,7 +5,7 @@
 *quadAI* is a lightweight, multimodal AI safety tool that helps elderly parents, students, and everyday users spot and stop scams at the initial contact stage ("The Approach")—before any OTP, personal data, or money is lost.
 
 ## 🔗 Live Demo
-👉 *[Launch quadAI Live App](https://quadai-cakcauu4lkecifhxzkajci.streamlit.app)*
+👉 *[Launch quadAI Live App](https://quadai-oakoauu4kecifxwzkaqici.streamlit.app/)*
 
 ---
 
@@ -37,6 +37,6 @@ quadAI acts as a calm, plain-English second opinion right at the moment a suspic
 ---
 
 ## 🧪 Quick Start for Judges & Reviewers
-1. Open *[quadAI](https://quadai-cakcauu4lkecifhxzkajci.streamlit.app)*.
+1. Open *[quadAI](https://quadai-oakoauu4kecifxwzkaqici.streamlit.app/)*.
 2. Choose any sample from *"🧪 Try a real-world scam example"* (or paste your own text / upload a screenshot or audio clip).
 3. Click *"🔍 Analyze with quadAI"* to view the risk assessment, warning signs, action steps, and copyable family alert.
